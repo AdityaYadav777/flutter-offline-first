@@ -3,6 +3,11 @@
   "version": "1.1.0",
   "description": "Flutter offline-first migration skill for Cursor, Claude Code, and other Agent Skills IDEs. Analyze a Flutter app, add Drift local cache, offline CRUD, and API sync.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AdityaYadav777/flutter-offline-first.git"
+  },
+  "homepage": "https://github.com/AdityaYadav777/flutter-offline-first#readme",
   "type": "module",
   "bin": {
     "flutter-offline-skill": "./bin/cli.mjs"

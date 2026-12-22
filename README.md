@@ -13,7 +13,7 @@
 One-click install for Cursor, Claude Code, Codex, GitHub Copilot, Windsurf, Antigravity, Gemini CLI, and other Agent Skills IDEs.
 
 ```bash
-npx flutter-offline-skill
+npx skills add AdityaYadav777/flutter-offline-first --skill flutter-offline-first -g --agent '*' -y --copy
 ```
 
 </div>
@@ -77,21 +77,16 @@ Default local database: **Drift (SQLite)**.
 Install the skill globally for every detected Agent Skills IDE:
 
 ```bash
-npx flutter-offline-skill
+npx skills add AdityaYadav777/flutter-offline-first --skill flutter-offline-first -g --agent '*' -y --copy
 ```
 
-This installs `flutter-offline-first` for Cursor, Claude Code, Codex, GitHub Copilot, Windsurf, Antigravity, Gemini CLI, Continue, OpenCode, and the shared `.agents/skills` path.
+This installs `flutter-offline-first` from [AdityaYadav777/flutter-offline-first](https://github.com/AdityaYadav777/flutter-offline-first) for Cursor, Claude Code, Codex, GitHub Copilot, Windsurf, Antigravity, Gemini CLI, Continue, OpenCode, and the shared `.agents/skills` path.
 
-Equivalent Agent Skills CLI command from this repository:
+From a local clone:
 
 ```bash
 npx skills add . --skill flutter-offline-first -g --agent '*' -y --copy
-```
-
-After the repository is published to GitHub:
-
-```bash
-npx skills add <github-owner>/flutter-offline-skill --skill flutter-offline-first -g --agent '*' -y --copy
+npx flutter-offline-skill
 ```
 
 Restart the IDE, or start a new agent chat, after installing.
@@ -129,7 +124,7 @@ Run the installer yourself. An AI agent should not claim the IDE installed the s
 
 ## Quick start
 
-1. Install the skill with `npx flutter-offline-skill`.
+1. Install the skill with the GitHub command above.
 2. Open your Flutter project in Cursor, Claude Code, or another supported IDE.
 3. Start a new agent chat.
 4. Run:
@@ -276,7 +271,7 @@ Yes, for operations you approve as queueable. Those writes are stored locally an
 ### How do I uninstall the skill?
 
 ```bash
-npx flutter-offline-skill --uninstall
+npx skills remove flutter-offline-first -g
 ```
 
 ---

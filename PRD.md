@@ -55,8 +55,8 @@ The skill is the operator. The Flutter app is the runtime product. The skill und
 The skill must install with one command into all detected Agent Skills IDEs.
 
 ```bash
+npx skills add AdityaYadav777/flutter-offline-first --skill flutter-offline-first -g --agent '*' -y --copy
 npx flutter-offline-skill
-npx skills add <github-owner>/flutter-offline-skill --skill flutter-offline-first -g --agent '*' -y --copy
 ```
 
 A Python fallback installer must exist for machines without Node. The agent must not claim the IDE installed the skill automatically.
