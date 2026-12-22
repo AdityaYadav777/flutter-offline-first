@@ -1,0 +1,6 @@
+---
+description: Flutter offline-first migration skill. Apply when working in Flutter apps that need local cache, Drift, outbox sync, or offline CRUD.
+alwaysApply: false
+---
+
+For Flutter offline-first work, follow `SKILL.md` in the `flutter-offline-first` skill folder. Analyze the existing project before proposing changes. Default to `/offline-analyze`. Do not install packages or edit source until the user approves a written plan. Preserve current state management, UI, and API contracts. Keep tokens out of the business database. Never mark sync successful without server confirmation.

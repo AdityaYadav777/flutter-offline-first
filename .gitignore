@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.idea/
+.vscode/
+*.log
+.offline-first-install-test/

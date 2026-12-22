@@ -1,0 +1,44 @@
+{
+  "name": "flutter-offline-skill",
+  "version": "1.1.0",
+  "description": "Flutter offline-first migration skill for Cursor, Claude Code, and other Agent Skills IDEs. Analyze a Flutter app, add Drift local cache, offline CRUD, and API sync.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "flutter-offline-skill": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "install.py",
+    "install.cmd",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE",
+    "PRD.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install-skill": "node ./bin/cli.mjs",
+    "install-skill:global": "node ./bin/cli.mjs --global",
+    "test": "python skills/flutter-offline-first/scripts/self_check.py"
+  },
+  "keywords": [
+    "flutter",
+    "dart",
+    "offline-first",
+    "flutter-offline",
+    "local-database",
+    "drift",
+    "sqlite",
+    "sync",
+    "cache",
+    "agent-skills",
+    "cursor",
+    "claude-code",
+    "ai-agent"
+  ]
+}

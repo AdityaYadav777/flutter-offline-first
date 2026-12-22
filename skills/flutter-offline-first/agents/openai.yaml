@@ -1,0 +1,7 @@
+interface:
+  display_name: "Flutter Offline-First"
+  short_description: "Analyze and migrate Flutter apps to offline-first"
+  default_prompt: "Analyze this Flutter project with /offline-analyze. Identify architecture, storage, API usage, and offline readiness. Recommend a database and wait for approval before any implementation."
+
+policy:
+  allow_implicit_invocation: true
