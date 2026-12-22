@@ -153,8 +153,31 @@ The default command is analysis only. Packages stay uninstalled and source files
 
 ## How the offline-first migration works
 
-```text
-Analyze → Recommend database → Choose scope → Plan → Approve → Implement one slice → Test → Report
+The skill follows a gated workflow. Analysis and planning stay read-only. Code changes start only after you approve the written plan.
+
+```mermaid
+flowchart TD
+    A[Open Flutter project] --> B{pubspec.yaml found?}
+    B -->|No| C[Stop: not a Flutter project]
+    B -->|Yes| D["/offline-analyze"]
+    D --> E[Scan architecture, APIs, storage, auth]
+    E --> F[Write readiness report]
+    F --> G["/offline-plan"]
+    G --> H[Recommend database]
+    H --> I[Classify cache-only, queueable, online-only]
+    I --> J[Show files, risks, and stages]
+    J --> K{Plan approved?}
+    K -->|No| G
+    K -->|Yes| L["/offline-implement slice 1"]
+    L --> M[Local DB + local-first reads]
+    M --> N[Outbox writes + sync engine]
+    N --> O["/offline-test"]
+    O --> P{Slice verified?}
+    P -->|No| L
+    P -->|Yes| Q[Final report + rollback notes]
+    Q --> R{More features?}
+    R -->|Yes| L
+    R -->|No| S[Done]
 ```
 
 | Phase | Result |
@@ -165,6 +188,29 @@ Analyze → Recommend database → Choose scope → Plan → Approve → Impleme
 | Approval | Dependencies, files, risks, and stages shown before any edit |
 | Implementation | Local-first reads, outbox writes, and recoverable sync |
 | Verification | Offline CRUD, reconnect sync, crash recovery, and existing UI checks |
+
+After migration, the Flutter app uses this runtime flow:
+
+```mermaid
+flowchart LR
+    UI[Presentation / UI] --> SM[Existing state management]
+    SM --> R[Repository]
+    R --> LDB[(Local database)]
+    R --> API[Remote API]
+    LDB --> Q[(Sync queue)]
+    Q --> SE[Sync engine]
+    SE --> API
+    API --> SE
+    SE --> LDB
+    NET[Connectivity] --> SE
+    LDB --> SM
+```
+
+1. The UI reads cached business data from the local database immediately.
+2. When online, the repository refreshes from the API and saves the response locally.
+3. Offline writes update local rows and enqueue a pending operation in the same transaction.
+4. The sync engine pushes the queue when connectivity returns and marks a record synced only after server confirmation.
+5. If the network fails, the UI keeps showing local data.
 
 The skill adapts to Riverpod, Bloc, Provider, GetX, Dio, `http`, GraphQL, Firebase, and Supabase. It extends the current project structure and keeps the existing layout.
 
